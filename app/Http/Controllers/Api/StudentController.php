@@ -13,6 +13,8 @@ class StudentController extends Controller
         return response()->json(Student::with('user')->get());
     }
 
+
+
     public function show($id)
     {
         $student = Student::with(['attendances', 'grades', 'serviceRequests'])->find($id);
@@ -35,7 +37,7 @@ class StudentController extends Controller
 
     public function update(Request $request, $id)
     {
-        $student = Student::find($id);
+        $student = Student::findOrFail($id);
         if (!$student) return response()->json(['error' => 'Student not found'], 404);
 
         $student->update($request->all());
