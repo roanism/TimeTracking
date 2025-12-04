@@ -13,7 +13,7 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
 protected $primaryKey = 'user_id';
-    protected $fillable = ['username', 'password', 'role'];
+    protected $fillable = ['email', 'password', 'role'];
 
     public function admin()
     {

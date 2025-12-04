@@ -14,7 +14,7 @@ class UserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => 'required|string|max:50|unique:users,username,' . $this->user_id . ',user_id',
+            'email' => 'required|string|max:50|unique:users,username,' . $this->user_id . ',user_id',
             'password' => $this->isMethod('post') ? 'required|min:6' : 'nullable|min:6',
             'role' => 'required|in:admin,student',
         ];

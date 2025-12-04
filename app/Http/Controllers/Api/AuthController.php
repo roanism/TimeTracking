@@ -13,13 +13,13 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $fields = $request->validate([
-            'username' => 'required|string|max:50|unique:users',
+            'email' => 'required|string|max:50|unique:users',
             'password' => 'required|min:6',
             'role' => 'required|in:admin,student',
         ]);
 
         $user = User::create([
-            'username' => $fields['username'],
+            'email' => $fields['email'],
             'password' => bcrypt($fields['password']),
             'role' => $fields['role'],
         ]);
@@ -36,12 +36,12 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $fields = $request->validate([
-            'username' => 'required',
+            'email' => 'required',
             'password' => 'required'
         ]);
 
         // Find user
-        $user = User::where('username', $fields['username'])->first();
+        $user = User::where('email', $fields['email'])->first();
 
         // Check credentials
         if (!$user || !Hash::check($fields['password'], $user->password)) {

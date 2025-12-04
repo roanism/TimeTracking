@@ -24,7 +24,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'username' => 'required|unique:users',
+            'email' => 'required|unique:users',
             'password' => 'required|min:6',
             'role' => 'required|in:admin,student',
         ]);
